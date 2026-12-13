@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBite - Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    
+<header>
+    <h2>🍽️ SmartBite 🛒 <span id="cart-count">0</span></h2>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#">About</a>
+        <a href="#admin">Admin</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Delicious Food, Delivered Fresh!</h1>
+    <p>Scan. Order. Enjoy your favourite meals.</p>
+    <button>Explore Our Menu</button>
+</section>
+
+<section id="cart">
+    <h2>🛒 Your Cart</h2>
+    <p>Items: <span id="cart-count-display">0</span></p>
+    <p>Total: ₹<span id="cart-total">0</span></p>
+</section>
+
+<section id="menu">
+    <h2>Our Menu</h2>
+    <input
+    type="text"
+    id="food-search"
+    placeholder="🔍 Search food..."
+    onkeyup="searchFood()"
+>
+    <p>Discover delicious food at SmartBite.</p>
+
+    <div class="food-container">
+        <div class="food-card">
+            <h3>🍕 Pizza</h3>
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400" alt="Pizza">
+            <p>Cheesy delicious pizza</p>
+            <h4>₹199</h4>
+            <label>Choose Size:</label>
+<select id="pizza-size">
+    <option value="199">Small - ₹199</option>
+    <option value="249">Medium - ₹249</option>
+    <option value="299">Large - ₹299</option>
+</select>
+<label>Quantity:</label>
+<input type="number" id="pizza-quantity" value="1" min="1">
+            <button onclick="addToCart(
+    Number(document.getElementById('pizza-size').value),
+    Number(document.getElementById('pizza-quantity').value)
+)">
+    Order Now
+</button>
+        </div>
+
+        <div class="food-card">
+            <h3>🍔 Burger</h3>
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400" alt="Burger">
+            <p>Fresh and tasty burger</p>
+            <h4>₹99</h4>
+            <label>Choose Size:</label>
+<select id="burger-size">
+    <option value="99">Small - ₹99</option>
+    <option value="129">Medium - ₹129</option>
+    <option value="159">Large - ₹159</option>
+</select>
+<label>Quantity:</label>
+<input type="number" id="burger-quantity" value="1" min="1">
+            <button onclick="addToCart(
+    Number(document.getElementById('burger-size').value),
+    Number(document.getElementById('burger-quantity').value)
+)">
+    Order Now
+</button>
+        </div>
+
+        <div class="food-card">
+            <h3>🍝 Pasta</h3>
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400" alt="Pasta">
+            <p>Creamy white sauce pasta</p>
+            <h4>₹149</h4>
+            <label>Choose Size:</label>
+<select id="pasta-size">
+    <option value="149">Small - ₹149</option>
+    <option value="179">Medium - ₹179</option>
+    <option value="219">Large - ₹219</option>
+</select>
+<label>Quantity:</label>
+<input type="number" id="pasta-quantity" value="1" min="1">
+            <button onclick="addToCart(
+    Number(document.getElementById('pasta-size').value),
+    Number(document.getElementById('pasta-quantity').value)
+)">
+    Order Now
+</button>
+            
+        </div>
+    </div>
+</section>
+<section id="customer">
+    <h2>Customer Details</h2>
+
+    <input type="text" placeholder="Enter your name">
+    <input type="tel" placeholder="Enter mobile number">
+    <input type="number" placeholder="Enter table number">
+
+   <button onclick="placeOrder()">Place Order</button>
+
+</section>
+<section id="orders">
+    <h2>📋 Order History</h2>
+    <div id="order-list">
+        No orders yet.
+    </div>
+</section>
+<section id="admin">
+    <h2>📊 Admin Dashboard</h2>
+    <p>Total Orders: <span id="total-orders">0</span></p>
+    <p>Total Sales: ₹<span id="total-sales">0</span></p>
+</section>
+<script>
+function placeOrder() {
+    const name = document.querySelector('#customer input[type="text"]').value;
+    const mobile = document.querySelector('#customer input[type="tel"]').value;
+    const table = document.querySelector('#customer input[type="number"]').value;
+
+    if (name === "" || mobile === "" || table === "") {
+        alert("Please fill all customer details!");
+        return;
+    }
+
+    const order = document.createElement("p");
+
+    order.innerText = "Customer: " + name +
+        " | Mobile: " + mobile +
+        " | Table: " + table +
+        " | Total: ₹" + total;
+
+    document.getElementById("order-list").appendChild(order);
+    localStorage.setItem(
+    "smartbite-orders",
+    document.getElementById("order-list").innerHTML
+);
+    document.getElementById("total-orders").innerText =
+        document.getElementById("order-list").children.length;
+
+    document.getElementById("total-sales").innerText = total;
+
+    alert("Order placed successfully!");
+
+    cartCount = 0;
+    total = 0;
+
+    document.getElementById("cart-count").innerText = 0;
+    document.getElementById("cart-count-display").innerText = 0;
+    document.getElementById("cart-total").innerText = 0;
+}
+</script>
+
+<section id="qr">
+    <h2>📱 Scan & Order</h2>
+    <p>Scan this QR code to explore our menu.</p>
+    <div id="qrcode"></div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+
+new QRCode(document.getElementById("qrcode"), {
+    text: window.location.href,
+    width: 180,
+    height: 180
+});
+</script>
+<section id="contact">
+    <h2>📞 Contact Us</h2>
+    <p>Welcome to SmartBite Restaurant!</p>
+    <p>Email: smartbite@gmail.com</p>
+    <p>Phone: +91 9876543210</p>
+    <p>Thank you for choosing SmartBite ❤️</p>
+</section>
+<section id="feedback">
+    <h2>⭐ Customer Feedback</h2>
+    <input type="text" id="customer-name" placeholder="Your Name">
+
+    <select id="rating">
+        <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+        <option value="4">⭐⭐⭐⭐ Very Good</option>
+        <option value="3">⭐⭐⭐ Good</option>
+        <option value="2">⭐⭐ Average</option>
+        <option value="1">⭐ Poor</option>
+    </select>
+
+    <textarea id="review" placeholder="Write your review"></textarea>
+
+    <button onclick="submitFeedback()">Submit Feedback</button>
+
+    <div id="feedback-list"></div>
+</section>
+</body>
+<script>
+let cartCount = 0;
+let total = 0;
+
+function addToCart(price, quantity = 1) {
+    cartCount += quantity;
+    total += price * quantity;
+
+    document.getElementById("cart-count").innerText = cartCount;
+    document.getElementById("cart-count-display").innerText = cartCount;
+    document.getElementById("cart-total").innerText = total;
+}
+window.onload = function() {
+    let savedOrders = localStorage.getItem("smartbite-orders");
+
+    if (savedOrders) {
+        document.getElementById("order-list").innerHTML = savedOrders;
+        document.getElementById("total-orders").innerText =
+            document.getElementById("order-list").children.length;
+    }
+};
+function searchFood() {
+    let search = document.getElementById("food-search").value.toLowerCase();
+
+    let cards = document.querySelectorAll(".food-card");
+
+    cards.forEach(function(card) {
+        let foodName = card.querySelector("h3").innerText.toLowerCase();
+
+        if (foodName.includes(search)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+function submitFeedback() {
+    let name = document.getElementById("customer-name").value;
+    let rating = document.getElementById("rating").value;
+    let review = document.getElementById("review").value;
+
+    if (name === "" || review === "") {
+        alert("Please enter your name and review!");
+        return;
+    }
+
+    let feedback = document.createElement("p");
+
+    feedback.innerText = name + " | " + rating +
+        " Stars | " + review;
+
+    document.getElementById("feedback-list").appendChild(feedback);
+
+    alert("Thank you for your feedback!");
+
+    document.getElementById("customer-name").value = "";
+    document.getElementById("review").value = "";
+}
+</script>
+
+</html>
+
